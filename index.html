@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Informasi Study Hub 🚀</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .card-flip {
+            perspective: 1000px;
+        }
+        .card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .card-flip:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            backface-visibility: hidden;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+
+    <!-- NAVBAR -->
+    <nav class="bg-slate-800/80 backdrop-blur-md border-b border-slate-700 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl">⚡</span>
+                <span class="font-bold text-xl text-cyan-400">SI.Hub</span>
+            </div>
+            <div class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#pilar" class="hover:text-cyan-400 transition">Pilar SI</a>
+                <a href="#kuis" class="hover:text-cyan-400 transition">Kuis Peminatan</a>
+                <a href="#flashcard" class="hover:text-cyan-400 transition">Flashcard Istilah</a>
+                <a href="#karir" class="hover:text-cyan-400 transition">Roadmap Karir</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="max-w-4xl mx-auto text-center py-16 px-4">
+        <span class="bg-cyan-500/10 text-cyan-400 text-xs font-semibold px-3 py-1 rounded-full border border-cyan-500/20">
+            Platform Belajar Sistem Informasi
+        </span>
+        <h1 class="text-4xl md:text-5xl font-extrabold mt-4 mb-4 text-white leading-tight">
+            Jembatan Antara <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Bisnis & Teknologi</span>
+        </h1>
+        <p class="text-slate-400 text-base md:text-lg max-w-2xl mx-auto">
+            Pelajari konsep kunci, eksplorasi peran pekerjaan, dan temukan peminatan yang paling sesuai dengan passion kamu di jurusan Sistem Informasi.
+        </p>
+    </header>
+
+    <div class="max-w-6xl mx-auto px-4 space-y-20 pb-20">
+
+        <!-- SECTION 1: PILAR SISTEM INFORMASI -->
+        <section id="pilar" class="space-y-6">
+            <h2 class="text-2xl font-bold text-cyan-400 border-l-4 border-cyan-400 pl-3">4 Pilar Utama Sistem Informasi</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 hover:border-cyan-500 transition duration-300">
+                    <div class="text-3xl mb-3">💻</div>
+                    <h3 class="font-bold text-lg text-white mb-2">Software Dev</h3>
+                    <p class="text-xs text-slate-400">Web & Mobile Dev, UI/UX, SDLC (Agile/Scrum), Algoritma, dan Pemrograman.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 hover:border-cyan-500 transition duration-300">
+                    <div class="text-3xl mb-3">🗄️</div>
+                    <h3 class="font-bold text-lg text-white mb-2">Database & Cloud</h3>
+                    <p class="text-xs text-slate-400">SQL/NoSQL, ERD Diagram, Pemodelan Data, Data Warehouse, dan Admin Basis Data.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 hover:border-cyan-500 transition duration-300">
+                    <div class="text-3xl mb-3">📊</div>
+                    <h3 class="font-bold text-lg text-white mb-2">Business & Mgmt</h3>
+                    <p class="text-xs text-slate-400">Analisis Proses Bisnis (BPMN), Manajemen Proyek IT, ERP (SAP), dan Manajemen Risiko.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 hover:border-cyan-500 transition duration-300">
+                    <div class="text-3xl mb-3">📈</div>
+                    <h3 class="font-bold text-lg text-white mb-2">Data & Analytics</h3>
+                    <p class="text-xs text-slate-400">Business Intelligence (BI), Data Mining, Analisis Data, dan Visualisasi Data.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 2: KUIS PEMINATAN INTERAKTIF -->
+        <section id="kuis" class="bg-slate-800/60 p-8 rounded-3xl border border-slate-700">
+            <div class="max-w-2xl mx-auto text-center space-y-6">
+                <h2 class="text-2xl font-bold text-white">🎯 Kuis Peminatan SI</h2>
+                <p class="text-sm text-slate-400">Jawab pertanyaan singkat ini untuk tahu peran apa yang cocok buat kamu di dunia Sistem Informasi.</p>
+
+                <div id="quiz-container" class="text-left space-y-4 bg-slate-900 p-6 rounded-2xl border border-slate-700">
+                    <p id="quiz-question" class="font-semibold text-white text-base"></p>
+                    <div id="quiz-options" class="space-y-2"></div>
+                </div>
+
+                <div id="quiz-result" class="hidden bg-cyan-950/50 border border-cyan-500/50 p-6 rounded-2xl text-center space-y-3">
+                    <h3 class="text-xl font-bold text-cyan-400" id="result-title"></h3>
+                    <p class="text-sm text-slate-300" id="result-desc"></p>
+                    <button onclick="resetQuiz()" class="text-xs text-cyan-400 underline hover:text-cyan-300 pt-2">Ulangi Kuis</button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 3: FLASHCARD ISTILAH PENTING SI -->
+        <section id="flashcard" class="space-y-6">
+            <h2 class="text-2xl font-bold text-cyan-400 border-l-4 border-cyan-400 pl-3">Flashcard Istilah Kunci (Arahkan Cursor ke Kartu)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Flashcard 1 -->
+                <div class="card-flip h-48 cursor-pointer">
+                    <div class="card-inner relative w-full h-full text-center">
+                        <div class="card-front absolute inset-0 bg-slate-800 border border-slate-700 rounded-2xl p-6 flex items-center justify-center font-bold text-lg text-cyan-400">
+                            System Analyst
+                        </div>
+                        <div class="card-back absolute inset-0 bg-cyan-900 border border-cyan-500 rounded-2xl p-6 flex items-center justify-center text-xs text-slate-200">
+                            Orang yang menganalisis masalah bisnis lalu merancang solusi sistem/software yang sesuai untuk kebutuhan pengguna dan developer.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flashcard 2 -->
+                <div class="card-flip h-48 cursor-pointer">
+                    <div class="card-inner relative w-full h-full text-center">
+                        <div class="card-front absolute inset-0 bg-slate-800 border border-slate-700 rounded-2xl p-6 flex items-center justify-center font-bold text-lg text-cyan-400">
+                            ERP (Enterprise Resource Planning)
+                        </div>
+                        <div class="card-back absolute inset-0 bg-cyan-900 border border-cyan-500 rounded-2xl p-6 flex items-center justify-center text-xs text-slate-200">
+                            Sistem terintegrasi yang digunakan perusahaan untuk mengelola seluruh operasional bisnis (Keuangan, HR, Stok, Penjualan) secara terpusat.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flashcard 3 -->
+                <div class="card-flip h-48 cursor-pointer">
+                    <div class="card-inner relative w-full h-full text-center">
+                        <div class="card-front absolute inset-0 bg-slate-800 border border-slate-700 rounded-2xl p-6 flex items-center justify-center font-bold text-lg text-cyan-400">
+                            Scrum & Agile
+                        </div>
+                        <div class="card-back absolute inset-0 bg-cyan-900 border border-cyan-500 rounded-2xl p-6 flex items-center justify-center text-xs text-slate-200">
+                            Metodologi pengembangan software secara bertahap dan cepat (iteratif), sangat adaptable terhadap perubahan kebutuhan client.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SECTION 4: ROADMAP KARIER LULUSAN SI -->
+        <section id="karir" class="space-y-6">
+            <h2 class="text-2xl font-bold text-cyan-400 border-l-4 border-cyan-400 pl-3">Opsi Karir Lulusan Sistem Informasi</h2>
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 overflow-x-auto">
+                <table class="w-full text-left text-sm text-slate-300">
+                    <thead class="text-xs uppercase bg-slate-900 text-cyan-400">
+                        <tr>
+                            <th class="p-3">Posisi Karir</th>
+                            <th class="p-3">Fokus Utama</th>
+                            <th class="p-3">Skill Wajib Ditingkatkan</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-700">
+                        <tr>
+                            <td class="p-3 font-semibold text-white">System Analyst</td>
+                            <td class="p-3">Analisis kebutuhan bisnis & rancang flow sistem</td>
+                            <td class="p-3"><span class="bg-slate-700 px-2 py-1 rounded text-xs">UML</span> <span class="bg-slate-700 px-2 py-1 rounded text-xs">BPMN</span> <span class="bg-slate-700 px-2 py-1 rounded text-xs">SQL</span></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-white">IT Project Manager / Product Owner</td>
+                            <td class="p-3">Mengatur timeline proyek, tim, & backlog fitur produk</td>
+                            <td class="p-3"><span class="bg-slate-700 px-2 py-1 rounded text-xs">Scrum/Agile</span> <span class="bg-slate-700 px-2 py-1 rounded text-xs">Jira</span> <span class="bg-slate-700 px-2 py-1 rounded text-xs">Communication</span></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-white">UI/UX Designer & Researcher</td>
+                            <td class="p-3">Riset kebutuhan pengguna & buat desain antarmuka web/app</td>
+                            <td class="p-3"><span class="bg-slate-700 px-2 py-1 rounded text-xs">Figma</span> <span class="bg-slate-700 px-2 py-1 rounded text-xs">Wireframing</span> <span class="bg-slate-700 px-2 py-1 rounded text-xs">Prototyping</span></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-white">Data Analyst / Business Intelligence</td>
+                            <td class="p-3">Olah data mentah jadi insight keputusan bisnis</td>
+                            <td class="p-3"><span class="bg-slate-700 px-2 py-1 rounded text-xs">SQL</span> <span class="bg-slate-700 px-2 py-1 rounded text-xs">Power BI/Tableau</span> <span class="bg-slate-700 px-2 py-1 rounded text-xs">Python</span></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-white">Fullstack / Web Developer</td>
+                            <td class="p-3">Membangun sistem dan aplikasi secara teknis</td>
+                            <td class="p-3"><span class="bg-slate-700 px-2 py-1 rounded text-xs">HTML/CSS/JS</span> <span class="bg-slate-700 px-2 py-1 rounded text-xs">Frameworks</span> <span class="bg-slate-700 px-2 py-1 rounded text-xs">Git</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-center py-6 border-t border-slate-800 text-slate-500 text-xs">
+        <p>Sistem Informasi Learning Hub &copy; 2026. Dikembangkan untuk mendukung proses belajar mahasiswa SI.</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC UNTUK KUIS -->
+    <script>
+        const questions = [
+            {
+                q: "Apa kegiatan yang paling kamu nikmati saat kerja kelompok?",
+                options: [
+                    { text: "Bikin tampilan presentasi/desain agar estetik & enak dilihat", role: "UIUX" },
+                    { text: "Ngetik kode / bikin logika program berjalan", role: "DEV" },
+                    { text: "Atur strategi, bagi tugas, dan ngobrol sama client/dosen", role: "PM" },
+                    { text: "Olah angka, cari pola data, atau analisis masalah", role: "DATA" }
+                ]
+            },
+            {
+                q: "Mata kuliah mana yang terasa paling menarik buat kamu?",
+                options: [
+                    { text: "Interaksi Manusia & Komputer (IMK) / Design Thinking", role: "UIUX" },
+                    { text: "Pemrograman Web / Struktur Data", role: "DEV" },
+                    { text: "Manajemen Proyek IT / Analisis Proses Bisnis", role: "PM" },
+                    { text: "Basis Data / Data Warehouse / Business Intelligence", role: "DATA" }
+                ]
+            }
+        ];
+
+        let currentQ = 0;
+        let scores = { UIUX: 0, DEV: 0, PM: 0, DATA: 0 };
+
+        function loadQuiz() {
+            if(currentQ >= questions.length) {
+                showResult();
+                return;
+            }
+            const q = questions[currentQ];
+            document.getElementById('quiz-question').innerText = `${currentQ + 1}. ${q.q}`;
+            const optDiv = document.getElementById('quiz-options');
+            optDiv.innerHTML = '';
+            
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3 rounded-xl bg-slate-800 hover:bg-cyan-600 transition text-sm text-slate-200 border border-slate-700";
+                btn.innerText = opt.text;
+                btn.onclick = () => {
+                    scores[opt.role]++;
+                    currentQ++;
+                    loadQuiz();
+                };
+                optDiv.appendChild(btn);
+            });
+        }
+
+        function showResult() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            const resDiv = document.getElementById('quiz-result');
+            resDiv.classList.remove('hidden');
+
+            let topRole = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+            
+            const resultsData = {
+                UIUX: { title: "UI/UX Designer / Product Designer", desc: "Kamu punya empati tinggi pada pengguna dan suka visual! Fokuslah memperdalam Figma, Usability Testing, dan Design System." },
+                DEV: { title: "Software Engineer / Web Developer", desc: "Kamu suka pemecahan masalah secara teknis dan koding! Fokuslah menguasai Framework Web (React/Laravel), REST API, dan Git." },
+                PM: { title: "System Analyst / IT Project Manager", desc: "Kamu punya jiwa kepemimpinan & pemahaman bisnis yang baik! Fokuslah pada BPMN, UML, Manajemen Scrum, dan Requirement Engineering." },
+                DATA: { title: "Data Analyst / Business Intelligence", desc: "Kamu suka logika data dan analisis! Fokuslah menguasai SQL kompleks, Python/R, serta Tool Dashboard seperti Power BI / Tableau." }
+            };
+
+            document.getElementById('result-title').innerText = `Rekomendasi: ${resultsData[topRole].title}`;
+            document.getElementById('result-desc').innerText = resultsData[topRole].desc;
+        }
+
+        function resetQuiz() {
+            currentQ = 0;
+            scores = { UIUX: 0, DEV: 0, PM: 0, DATA: 0 };
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            loadQuiz();
+        }
+
+        // Run Quiz First Time
+        loadQuiz();
+    </script>
+</body>
+</html>
